@@ -12,9 +12,25 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    setupFiles: ["./src/test/setup.ts"],
     server: { deps: { inline: ["convex-test"] } },
-    environment: "jsdom",
-    environmentMatchGlobs: [["convex/**/*.test.ts", "node"]],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "web",
+          include: ["src/**/*.test.{ts,tsx}"],
+          setupFiles: ["./src/test/setup.ts"],
+          environment: "jsdom",
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "convex",
+          include: ["convex/**/*.test.ts"],
+          environment: "node",
+        },
+      },
+    ],
   },
 });
