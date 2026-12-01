@@ -27,5 +27,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  return [{ url: `${siteUrl}/` }, ...articles];
+  return [{ url: `${siteUrl}/` }, { url: `${siteUrl}/about` }, ...articles];
 }
