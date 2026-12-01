@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://headsalon.vercel.app"),
   title: {
     default: "HeadSalon",
     template: "HeadSalon · %s",
