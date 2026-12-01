@@ -19,6 +19,7 @@ The app depends on these pieces:
 - `/articles/[id]` — One article by Convex id. `lookupArticle` (`src/lib/article-lookup.ts`) calls `articles.getArticleByParam` and returns `{ kind: "article" | "redirect" }` or null. The route only renders or 301s.
 - `/tag/[tag]` — Tag index: articles that share one tag, via `articles.getArticlesByTag`.
 - `/search` — RAG search. The RSC page calls `fetchAction(rag_search.searchArticlesRAG)` from `q`; the search bar is the client island.
+- `/about` — Static profile page for WhigZhou (辉格), HeadSalon, publications, and timeline.
 - `/discuss` — Discuss chat. The page renders the assistant when `NEXT_PUBLIC_AI_CHAT_ENABLED` is `true`, and `ChatMaintenance` otherwise. `POST /api/chat` streams the reply. Search is unchanged.
 
 The `(site)` route group adds the `Header` and page width. The `(chat)` group has its own layout without the header.

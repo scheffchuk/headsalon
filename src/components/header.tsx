@@ -52,6 +52,16 @@ export default function Header() {
               <CenterUnderline>AI</CenterUnderline>
             </LinkPending>
           </Link>
+          <Link
+            href="/about"
+            prefetch={true}
+            className="hover:text-brand focus-visible:text-brand transition-colors duration-200"
+            aria-label="关于"
+          >
+            <LinkPending>
+              <CenterUnderline>关于</CenterUnderline>
+            </LinkPending>
+          </Link>
         </nav>
       </div>
     </header>
