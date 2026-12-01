@@ -7,7 +7,6 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/utils";
@@ -23,9 +22,9 @@ export function Article({ article }: { article: Doc<"articles"> | null }) {
   return (
     <Card className="border-none shadow-none rounded-sm">
       <CardHeader>
-        <CardTitle className="text-4xl font-bold leading-relaxed">
+        <h1 className="text-4xl font-bold leading-relaxed">
           {article.title}
-        </CardTitle>
+        </h1>
         <CardDescription className="text-lg">
           发布于
           <time dateTime={article.date} className="text-muted-foreground">

@@ -19,9 +19,9 @@ export default function Header() {
             />
           </Link>
           <div className="flex-col hidden md:flex">
-            <h1 className="text-2xl font-bold text-foreground">
+            <p className="text-2xl font-bold text-foreground">
               海德沙龙
-            </h1>
+            </p>
             <TextEffect
               preset="fade-in-blur"
               speedReveal={5}
