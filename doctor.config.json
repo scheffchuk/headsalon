@@ -1,0 +1,23 @@
+{
+  "ignore": {
+    "files": ["src/components/ai-elements/**"],
+    "overrides": [
+      {
+        "files": ["convex/articles.ts"],
+        "rules": ["react-doctor/async-await-in-loop"]
+      },
+      {
+        "files": ["convex/import_articles.ts"],
+        "rules": ["react-doctor/async-await-in-loop"]
+      },
+      {
+        "files": ["src/components/ui/carousel.tsx"],
+        "rules": [
+          "react-doctor/no-pass-data-to-parent",
+          "react-doctor/no-pass-live-state-to-parent",
+          "react-doctor/no-prop-callback-in-effect"
+        ]
+      }
+    ]
+  }
+}

@@ -1,12 +1,11 @@
 "use client";
 
-import { ElementType, useEffect, useRef, useMemo } from "react";
-import { motion, ValueAnimationTransition } from "motion/react";
+import { useEffect, useRef } from "react";
+import { m, ValueAnimationTransition } from "motion/react";
 import { cn } from "@/lib/utils";
 
 const CenterUnderline = ({
   children,
-  as,
   className,
   transition = { duration: 0.2, ease: "easeInOut" },
   underlineHeightRatio = 0.1,
@@ -14,14 +13,12 @@ const CenterUnderline = ({
   ...props
 }: {
   children: React.ReactNode;
-  as?: ElementType;
   className?: string;
   transition?: ValueAnimationTransition;
   underlineHeightRatio?: number;
   underlinePaddingRatio?: number;
 }) => {
   const textRef = useRef<HTMLSpanElement>(null);
-  const MotionComponent = useMemo(() => motion.create(as ?? "span"), [as]);
 
   useEffect(() => {
     const updateUnderlineStyles = () => {
@@ -58,14 +55,14 @@ const CenterUnderline = ({
   };
 
   return (
-    <MotionComponent
+    <m.span
       className={cn("relative inline-block cursor-pointer", className)}
       whileHover="visible"
       ref={textRef}
       {...props}
     >
       <span>{children}</span>
-      <motion.div
+      <m.div
         className="absolute left-1/2 bg-current -translate-x-1/2"
         style={{
           height: "var(--underline-height)",
@@ -74,7 +71,7 @@ const CenterUnderline = ({
         variants={underlineVariants}
         aria-hidden="true"
       />
-    </MotionComponent>
+    </m.span>
   );
 };
 

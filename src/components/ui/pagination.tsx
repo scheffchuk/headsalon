@@ -7,12 +7,11 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
-      role="navigation"
       aria-label="pagination"
       data-slot="pagination"
       className={cn("mx-auto flex w-full justify-center", className)}
@@ -51,22 +50,21 @@ function PaginationLink({
   const disabled = ariaDisabled === true || ariaDisabled === "true"
 
   return (
-    <Link
-      aria-current={isActive ? "page" : undefined}
-      aria-disabled={ariaDisabled}
-      data-slot="pagination-link"
-      data-active={isActive}
-      className={cn(
-        buttonVariants({
-          variant: isActive ? "outline" : "ghost",
-          size,
-        }),
-        disabled && "pointer-events-none opacity-50",
-        className
-      )}
-      {...props}
-      tabIndex={disabled ? -1 : props.tabIndex}
-    />
+    <Button
+      asChild
+      variant={isActive ? "outline" : "ghost"}
+      size={size}
+      className={cn(disabled && "pointer-events-none opacity-50", className)}
+    >
+      <Link
+        aria-current={isActive ? "page" : undefined}
+        aria-disabled={ariaDisabled}
+        data-slot="pagination-link"
+        data-active={isActive}
+        {...props}
+        tabIndex={disabled ? -1 : props.tabIndex}
+      />
+    </Button>
   )
 }
 

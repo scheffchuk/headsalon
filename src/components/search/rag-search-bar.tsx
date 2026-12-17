@@ -247,6 +247,7 @@ export function RagSearchBar({
             <>
               <button
                 type="button"
+                aria-label="Clear search"
                 onClick={clearQuery}
                 disabled={disabled}
                 className="p-1.5 hover:bg-muted rounded-full transition-colors"
@@ -258,6 +259,7 @@ export function RagSearchBar({
           ) : null}
           <button
             type="button"
+            aria-label="Search"
             onClick={() => runSearch(query)}
             disabled={disabled || !query.trim()}
             className={cn(
