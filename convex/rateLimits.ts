@@ -48,10 +48,10 @@ export const take = internalMutation({
   }),
   handler: async (ctx, { operation, sessionId }) => {
     const names = limitNames[operation];
-    const sessionStatus = await rateLimiter.check(ctx, names.session, {
-      key: sessionId,
-    });
-    const globalStatus = await rateLimiter.check(ctx, names.global);
+    const [sessionStatus, globalStatus] = await Promise.all([
+      rateLimiter.check(ctx, names.session, { key: sessionId }),
+      rateLimiter.check(ctx, names.global),
+    ]);
 
     if (!sessionStatus.ok || !globalStatus.ok) {
       return {
@@ -63,10 +63,10 @@ export const take = internalMutation({
       };
     }
 
-    const sessionConsumption = await rateLimiter.limit(ctx, names.session, {
-      key: sessionId,
-    });
-    const globalConsumption = await rateLimiter.limit(ctx, names.global);
+    const [sessionConsumption, globalConsumption] = await Promise.all([
+      rateLimiter.limit(ctx, names.session, { key: sessionId }),
+      rateLimiter.limit(ctx, names.global),
+    ]);
 
     if (!sessionConsumption.ok || !globalConsumption.ok) {
       return {

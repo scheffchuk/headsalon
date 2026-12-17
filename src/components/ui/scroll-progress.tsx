@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, SpringOptions, useScroll, useSpring } from "motion/react";
+import { m, SpringOptions, useScroll, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 import { RefObject } from "react";
 
@@ -29,7 +29,7 @@ export function ScrollProgress({
   });
 
   return (
-    <motion.div
+    <m.div
       className={cn("inset-x-0 top-0 h-1 origin-left", className)}
       style={{
         scaleX,

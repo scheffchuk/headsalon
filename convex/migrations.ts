@@ -7,25 +7,28 @@ export const backfillArticleTags = internalMutation({
   returns: v.object({ tagRowsInserted: v.number() }),
   handler: async (ctx) => {
     const articles = await ctx.db.query("articles").collect();
-    let tagRowsInserted = 0;
+    const existingTagRows = await Promise.all(
+      articles.map((article) =>
+        ctx.db
+          .query("articleTags")
+          .withIndex("by_articleId", (q) => q.eq("articleId", article._id))
+          .first(),
+      ),
+    );
 
-    for (const article of articles) {
-      const existingTagRows = await ctx.db
-        .query("articleTags")
-        .withIndex("by_articleId", (q) => q.eq("articleId", article._id))
-        .collect();
-
-      if (existingTagRows.length === 0) {
-        for (const tag of article.tags) {
-          await ctx.db.insert("articleTags", {
-            articleId: article._id,
-            tag,
-            articleDate: article.date,
-          });
-          tagRowsInserted++;
-        }
-      }
-    }
+    const inserts = articles.flatMap((article, index) =>
+      existingTagRows[index]
+        ? []
+        : article.tags.map((tag) =>
+            ctx.db.insert("articleTags", {
+              articleId: article._id,
+              tag,
+              articleDate: article.date,
+            }),
+          ),
+    );
+    await Promise.all(inserts);
+    const tagRowsInserted = inserts.length;
 
     console.log(`backfillArticleTags: ${tagRowsInserted} tag inserts`);
     return { tagRowsInserted };

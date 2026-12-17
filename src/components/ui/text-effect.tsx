@@ -2,7 +2,7 @@
 import { cn } from '@/lib/utils';
 import {
   AnimatePresence,
-  motion
+  m
 } from 'motion/react';
 import type {
   TargetAndTransition,
@@ -90,30 +90,30 @@ const AnimationComponent: React.FC<{
 }> = React.memo(({ segment, variants, per, segmentWrapperClassName }) => {
   const content =
     per === 'line' ? (
-      <motion.span variants={variants} className='block'>
+      <m.span variants={variants} className='block'>
         {segment}
-      </motion.span>
+      </m.span>
     ) : per === 'word' ? (
-      <motion.span
+      <m.span
         aria-hidden='true'
         variants={variants}
         className='inline-block whitespace-pre'
       >
         {segment}
-      </motion.span>
+      </m.span>
     ) : (
-      <motion.span className='inline-block whitespace-pre'>
+      <m.span className='inline-block whitespace-pre'>
         {segment.split('').map((char, charIndex) => (
-          <motion.span
+          <m.span
             key={`char-${charIndex}`}
             aria-hidden='true'
             variants={variants}
             className='inline-block whitespace-pre'
           >
             {char}
-          </motion.span>
+          </m.span>
         ))}
-      </motion.span>
+      </m.span>
     );
 
   if (!segmentWrapperClassName) {
@@ -216,7 +216,16 @@ export function TextEffect({
   style?: React.CSSProperties;
 }) {
   const segments = splitText(children, per);
-  const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
+  const keyedSegments = segments.reduce<Array<{ key: string; segment: string; offset: number }>>(
+    (acc, segment) => {
+      const prev = acc.at(-1);
+      const offset = prev ? prev.offset + prev.segment.length : 0;
+      acc.push({ key: `${per}-${offset}-${segment}`, segment, offset });
+      return acc;
+    },
+    [],
+  );
+  const MotionTag = m[as as keyof typeof m] as typeof m.div;
 
   const baseVariants = preset
     ? presetVariants[preset]
@@ -269,9 +278,9 @@ export function TextEffect({
           style={style}
         >
           {per !== 'line' ? <span className='sr-only'>{children}</span> : null}
-          {segments.map((segment, index) => (
+          {keyedSegments.map(({ key, segment }) => (
             <AnimationComponent
-              key={`${per}-${index}-${segment}`}
+              key={key}
               segment={segment}
               variants={computedVariants.item}
               per={per}
