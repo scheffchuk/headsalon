@@ -4,5 +4,5 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 overrides:
-  '@types/react': 19.3.3
+  '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
